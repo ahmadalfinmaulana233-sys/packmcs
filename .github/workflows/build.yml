@@ -1,4 +1,5 @@
 
+
 name: Build Minecraft Mod
 
 on:
@@ -16,11 +17,17 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Extract project
+        run: unzip -q packsmc-search.zip -d source
+
       - name: Build JAR
-        run: chmod +x gradlew && ./gradlew build
+        run: |
+          cd source/packsmc-search
+          chmod +x gradlew
+          ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: PackSMC-Search
-          path: build/libs/*-1.0.0.jar
+          path: source/packsmc-search/build/libs/*.jar
