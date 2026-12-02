@@ -23,8 +23,10 @@ jobs:
       - name: Build JAR
         run: |
           cd source/packsmc-search
+          sed -i 's/1.21.11+build.31/1.21.11+build.3/' gradle.properties
           chmod +x gradlew
           ./gradlew build
+
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
